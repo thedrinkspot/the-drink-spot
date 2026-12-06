@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador de Imágenes — The Drink Spot</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg: #111317;
+      --card: #1b1f26;
+      --card-2: #232832;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #2e3542;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    p.sub { margin: 0 0 20px; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      background: var(--accent);
+      color: #111;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.secondary:hover { background: #2c3340; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status { font-size: 0.9rem; color: var(--muted); margin-left: auto; }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .item-title { font-weight: 700; font-size: 1.02rem; }
+    .item-meta { font-size: 0.82rem; color: var(--muted); }
+    .filename-badge {
+      font-family: monospace;
+      background: var(--card-2);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ok);
+    }
+    .query-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .query-row input { flex: 1; }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .thumb {
+      background: var(--card-2);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thumb.selected { border-color: var(--accent); }
+    .thumb img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .thumb span { font-size: 0.74rem; color: var(--muted); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Buscador Exacto de Imágenes — The Drink Spot</h1>
+    <p class="sub">Cargá tu Excel, revisá las opciones de cada artículo y descargá el ZIP listo para <code>img/productos/</code>.</p>
+
+    <div class="panel">
+      <div>
+        <label for="excelFile">1. Archivo Excel (.xlsx / .csv)</label>
+        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" />
+      </div>
+      <div>
+        <label for="apiKey">2. API Key de Serper.dev (Google Images API)</label>
+        <input type="password" id="apiKey" placeholder="Pegá tu API key de serper.dev" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnBuscarTodo" disabled>Buscar imágenes</button>
+      <button id="btnDescargarZip" class="secondary" disabled>Descargar ZIP de seleccionadas</button>
+      <span class="status" id="statusText">Esperando archivo Excel...</span>
+    </div>
+
+    <div id="listaProductos"></div>
+  </div>
+
+  <script>
+    let items = [];
+
+    function normalizarNombreArchivo(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function armarQueryExacta(categoria, articulo) {
+      const cat = String(categoria || "").toUpperCase();
+      const art = String(articulo || "").trim();
+      let extra = "";
+
+      if (cat.includes("AGUA") || cat.includes("VINO") || cat.includes("GIN") || cat.includes("VODKA") || cat.includes("WHISKY") || cat.includes("APERITIVO")) {
+        extra = "botella";
+      } else if (art.toUpperCase().includes("LATA")) {
+        extra = "lata";
+      }
+
+      return `"${art}" ${extra} -pack -promo -caja`.trim();
+    }
+
+    document.getElementById("excelFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const data = await file.arrayBuffer();
+      const workbook = XLSX.read(data);
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+      items = rows
+        .map((r, idx) => {
+          const categoria = r["Categorias"] || r["Categorías"] || r["Categoria"] || "";
+          const codigo = String(r["Cod. Artículo"] || r["Cod. Articulo"] || r["Codigo"] || "").trim();
+          const articulo = String(r["Artículo"] || r["Articulo"] || "").trim();
+          return {
+            idx,
+            categoria,
+            codigo,
+            articulo,
+            archivo: `${normalizarNombreArchivo(articulo) || `articulo-${idx + 1}`}.jpg`,
+            query: armarQueryExacta(categoria, articulo),
+            candidatos: [],
+            seleccionada: null
+          };
+        })
+        .filter((x) => x.articulo.length > 0);
+
+      renderLista();
+      document.getElementById("btnBuscarTodo").disabled = items.length === 0;
+      document.getElementById("statusText").textContent = `${items.length} artículos cargados.`;
+    });
+
+    async function buscarImagenesItem(item, apiKey) {
+      const resp = await fetch("https://google.serper.dev/images", {
+        method: "POST",
+        headers: {
+          "X-API-KEY": apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          q: item.query,
+          gl: "ar",
+          hl: "es",
+          num: 4
+        })
+      });
+
+      if (!resp.ok) {
+        throw new Error(`Error HTTP ${resp.status}`);
+      }
+
+      const json = await resp.json();
+      const imgs = (json.images || [])
+        .map((img) => img.imageUrl)
+        .filter(Boolean)
+        .slice(0, 4);
+
+      item.candidatos = imgs;
+      item.seleccionada = imgs[0] || null;
+    }
+
+    function renderLista() {
+      const cont = document.getElementById("listaProductos");
+      cont.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        const header = document.createElement("div");
+        header.className = "item-header";
+        header.innerHTML = `
+          <div>
+            <div class="item-title">${item.articulo}</div>
+            <div class="item-meta">Categoría: ${item.categoria || "-"} · Cód: ${item.codigo || "-"}</div>
+          </div>
+          <div class="filename-badge">img/productos/${item.archivo}</div>
+        `;
+
+        const queryRow = document.createElement("div");
+        queryRow.className = "query-row";
+        const qInput = document.createElement("input");
+        qInput.type = "text";
+        qInput.value = item.query;
+        qInput.addEventListener("change", () => { item.query = qInput.value; });
+
+        const btnRebuscar = document.createElement("button");
+        btnRebuscar.className = "secondary";
+        btnRebuscar.textContent = "Rebuscar";
+        btnRebuscar.addEventListener("click", async () => {
+          const apiKey = document.getElementById("apiKey").value.trim();
+          if (!apiKey) return alert("Ingresá tu API Key de Serper.dev primero.");
+          item.query = qInput.value;
+          btnRebuscar.disabled = true;
+          btnRebuscar.textContent = "Buscando...";
+          try {
+            await buscarImagenesItem(item, apiKey);
+            renderLista();
+          } catch (err) {
+            alert("No se pudo buscar: " + err.message);
+          } finally {
+            btnRebuscar.disabled = false;
+            btnRebuscar.textContent = "Rebuscar";
+          }
+        });
+
+        queryRow.appendChild(qInput);
+        queryRow.appendChild(btnRebuscar);
+
+        const thumbs = document.createElement("div");
+        thumbs.className = "thumbs";
+
+        item.candidatos.forEach((url) => {
+          const div = document.createElement("div");
+          div.className = "thumb" + (item.seleccionada === url ? " selected" : "");
+          div.innerHTML = `<img src="${url}" alt="${item.articulo}" loading="lazy" /><span>${url}</span>`;
+          div.addEventListener("click", () => {
+            item.seleccionada = url;
+            renderLista();
+          });
+          thumbs.appendChild(div);
+        });
+
+        card.appendChild(header);
+        card.appendChild(queryRow);
+        card.appendChild(thumbs);
+        cont.appendChild(card);
+      });
+
+      const haySeleccionadas = items.some((i) => Boolean(i.seleccionada));
+      document.getElementById("btnDescargarZip").disabled = !haySeleccionadas;
+    }
+
+    document.getElementById("btnBuscarTodo").addEventListener("click", async () => {
+      const apiKey = document.getElementById("apiKey").value.trim();
+      if (!apiKey) return alert("Pegá tu API Key de Serper.dev.");
+
+      const btn = document.getElementById("btnBuscarTodo");
+      btn.disabled = true;
+
+      for (let i = 0; i < items.length; i++) {
+        document.getElementById("statusText").textContent = `Buscando ${i + 1} de ${items.length}: ${items[i].articulo}...`;
+        try {
+          await buscarImagenesItem(items[i], apiKey);
+        } catch (err) {
+          console.error(items[i].articulo, err);
+        }
+        renderLista();
+        await new Promise((r) => setTimeout(r, 150));
+      }
+
+      document.getElementById("statusText").textContent = `Listo. Revisá las imágenes y descargá el ZIP.`;
+      btn.disabled = false;
+    });
+
+    document.getElementById("btnDescargarZip").addEventListener("click", async () => {
+      const zip = new JSZip();
+      let agregadas = 0;
+
+      for (const item of items) {
+        if (!item.seleccionada) continue;
+        try {
+          const resp = await fetch(item.seleccionada);
+          if (!resp.ok) continue;
+          const blob = await resp.blob();
+          zip.file(item.archivo, blob);
+          agregadas++;
+        } catch (err) {
+          console.warn("No se pudo bajar por CORS/red:", item.archivo, item.seleccionada);
+        }
+      }
+
+      if (agregadas === 0) {
+        alert("Algunos servidores bloquean descargas directas desde el navegador (CORS). Si pasa eso, te muestro cómo bajar las URLs seleccionadas desde Python.");
+        return;
+      }
+
+      const content = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(content);
+      a.download = "imagenes-the-drink-spot.zip";
+      a.click();
+    });
+  </script>
+</body>
+</html>

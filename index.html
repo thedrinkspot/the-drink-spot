@@ -3,389 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Drink Spot - Caballito</title>
-    <style>
-        /* --- ESTILOS GENERALES Y RESET --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #121212;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        /* --- BARRA DE NAVEGACIÓN --- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 5%;
-            z-index: 1000;
-            border-bottom: 1px solid #333;
-        }
-
-        .logo {
-            font-weight: bold;
-            font-size: 1.1rem;
-            line-height: 1.1;
-            text-decoration: none;
-            color: #ffffff;
-        }
-
-        .logo span {
-            color: #f5a623;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #cccccc;
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #f5a623;
-        }
-
-        /* --- PORTADA PRINCIPAL (HERO) CON TU FOTO REAL --- */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 120px 20px 60px 20px;
-            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('img/local - frente.jpeg') no-repeat center center/cover;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            color: #ffffff;
-        }
-
-        .hero h1 span {
-            color: #f5a623;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin-bottom: 30px;
-            color: #dddddd;
-            line-height: 1.5;
-        }
-
-        /* --- BOTONES --- */
-        .btn-container {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn-primary {
-            background-color: #f5a623;
-            color: #121212;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #d4881c;
-        }
-
-        .btn-whatsapp {
-            background-color: #25d366;
-            color: #ffffff;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s ease;
-        }
-
-        .btn-whatsapp:hover {
-            background-color: #1ebe5d;
-        }
-
-        /* --- SECCIONES GENERALES --- */
-        section {
-            padding: 90px 8% 60px 8%;
-            border-bottom: 1px solid #222;
-        }
-
-        section h2 {
-            font-size: 2.3rem;
-            color: #f5a623;
-            margin-bottom: 25px;
-            text-align: center;
-        }
-
-        /* --- CATÁLOGO DE RUBROS Y STOCK DINÁMICO --- */
-        .rubros-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .rubro-card {
-            background-color: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .rubro-card:hover {
-            transform: translateY(-5px);
-            border-color: #f5a623;
-        }
-
-        .rubro-content {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
-        }
-
-        .rubro-card h3 {
-            color: #ffffff;
-            margin-bottom: 8px;
-            font-size: 1.3rem;
-        }
-
-        .stock-badge {
-            display: inline-block;
-            background-color: rgba(37, 211, 102, 0.15);
-            color: #25d366;
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            border: 1px solid rgba(37, 211, 102, 0.3);
-        }
-
-        /* Lista de productos interior */
-        .productos-lista {
-            list-style: none;
-            color: #aaa;
-            font-size: 0.85rem;
-            padding-left: 0;
-            margin-bottom: 15px;
-            max-height: 160px;
-            overflow-y: auto;
-            border-top: 1px solid #2a2a2a;
-            border-bottom: 1px solid #2a2a2a;
-            padding-top: 8px;
-            padding-bottom: 8px;
-        }
-
-        .productos-lista li {
-            padding: 3px 0;
-            border-bottom: 1px solid #222;
-        }
-
-        .btn-card {
-            background-color: #f5a623;
-            color: #121212;
-            text-align: center;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-        }
-
-        .btn-card:hover {
-            background-color: #d4881c;
-        }
-
-        /* --- EL LOCAL Y MAPA --- */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        @media (max-width: 900px) {
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .local-info p {
-            font-size: 1.1rem;
-            color: #ccc;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .map-container {
-            width: 100%;
-            height: 350px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #333;
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* --- ADAPTACIÓN RESPONSIVA CELULARES --- */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 8px;
-                padding: 10px;
-            }
-
-            .nav-links {
-                gap: 12px;
-                font-size: 0.85rem;
-            }
-
-            .hero {
-                padding-top: 140px;
-            }
-
-            .hero h1 {
-                font-size: 2.1rem !important;
-                line-height: 1.2;
-            }
-
-            section {
-                padding: 70px 5%;
-            }
-        }
-    </style>
+    <title>The Drink Spot — Catálogo de Bebidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- BARRA SUPERIOR -->
-    <header>
-        <a href="#inicio" class="logo">THE DRINK<br><span>SPOT</span></a>
-        <ul class="nav-links">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#rubros">Rubros y Stock</a></li>
-            <li><a href="#el-local">El Local</a></li>
-            <li><a href="#ubicacion">Ubicación y Horarios</a></li>
-        </ul>
+    <header class="navbar">
+        <a href="#inicio" class="logo-container">
+            <span class="logo">THE DRINK <span>SPOT</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Categorías</a>
+            <a href="#sobre-nosotros">Sobre Nosotros</a>
+            <a href="#ubicacion">Ubicación y Horarios</a>
+            <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="btn-wsp-nav">
+                <i class="fab fa-whatsapp"></i> Pedidos
+            </a>
+        </nav>
     </header>
 
-    <!-- PORTADA PRINCIPAL -->
     <section id="inicio" class="hero">
-        <h1>Las mejores bebidas, <span>siempre frías</span></h1>
-        <p>Seleccioná el rubro que estás buscando para explorar todo nuestro catálogo con stock actualizado al instante.</p>
-        <div class="btn-container">
-            <a href="#rubros" class="btn-primary">Explorar Rubros</a>
-            <a href="https://wa.me/5491139427635?text=Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="btn-whatsapp">Pedir por WhatsApp</a>
-        </div>
-    </section>
-
-    <!-- SECCIÓN RUBROS Y STOCK (CONECTADO CON productos.js) -->
-    <section id="rubros">
-        <h2>Catálogo y Stock en Vivo</h2>
-        <div class="rubros-grid" id="contenedor-rubros">
-            <!-- Los productos y stock se cargan automáticamente desde productos.js -->
-        </div>
-    </section>
-
-    <!-- SECCIÓN EL LOCAL -->
-    <section id="el-local">
-        <h2>El Local</h2>
-        <div class="info-grid">
-            <div class="local-info">
-                <p>Ubicados en el corazón de <strong>Caballito</strong>, en <strong>The Drink Spot</strong> vas a encontrar un espacio pensado para ofrecerte rapidez, variedad y la bebida perfecta para cada ocasión.</p>
-                <p>Contamos con exhibidoras de última generación para asegurar que cada lata o botella llegue a tus manos en su temperatura ideal.</p>
-                <p>📍 <strong>Dirección:</strong> Av. Acoyte 351, Caballito, CABA.</p>
-            </div>
-            <div>
-                <img src="img/local - frente.jpeg" alt="The Drink Spot Local" style="width: 100%; border-radius: 10px; border: 1px solid #333;">
+        <div class="hero-content">
+            <span class="badge">Av. Acoyte 351 · Caballito, CABA</span>
+            <h1>El spot que necesitas para <span>empezar tu noche</span></h1>
+            <p>Explorá nuestras categorías de cervezas artesanales e industriales, vinos, gin, whiskies, espumantes y mucho más.</p>
+            <div class="hero-buttons">
+                <a href="#catalogo" class="btn-primary">Ver Categorías</a>
+                <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20consultar%20por%20un%20pedido." target="_blank" class="btn-whatsapp-hero">
+                    <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN UBICACIÓN Y HORARIOS -->
-    <section id="ubicacion">
-        <h2>Ubicación y Horarios</h2>
-        <div class="info-grid">
-            <div class="local-info">
-                <p>🕒 <strong>Horarios de Atención:</strong><br>
-                Abierto todos los días con atención personalizada y envíos rápidos en la zona.</p>
-                <p>📞 <strong>Contacto directo:</strong> 11 3942-7635</p>
-                <p>💬 Hacé tu pedido al toque por WhatsApp y retiralo sin esperas o recibilo en casa.</p>
+    <section id="catalogo" class="products-section">
+        <div class="section-header">
+            <h2>Categorías</h2>
+            <p>Seleccioná una categoría para ver todos los productos disponibles con su foto.</p>
+        </div>
+        <div id="categories-grid" class="categories-grid"></div>
+    </section>
+
+    <section id="sobre-nosotros" class="gallery-section">
+        <div class="section-header">
+            <h2>Sobre Nosotros</h2>
+            <p>Recorré nuestro espacio y sectores en Av. Acoyte 351, Caballito.</p>
+        </div>
+        <div id="local-gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <section id="ubicacion" class="location-section">
+        <div class="section-header">
+            <h2>Ubicación y Horarios</h2>
+            <p>Pasá por el local o escribinos para coordinar tu pedido.</p>
+        </div>
+        <div class="info-container">
+            <div class="info-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Dónde Estamos</h3>
+                <p class="address-text">Av. Acoyte 351, Caballito, Ciudad Autónoma de Buenos Aires</p>
+                <p class="wsp-info"><i class="fab fa-whatsapp"></i> +54 9 11 3942-7635</p>
+                <div class="map-frame">
+                    <iframe
+                        src="https://www.google.com/maps?q=Av.+Acoyte+351,+CABA&output=embed"
+                        width="100%"
+                        height="240"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
             </div>
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.9926414749215!2d-58.43722552346985!3d-34.61365005739097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccb0728c3c78d%3A0x83e2ef26194b2a92!2sAv.%20Acoyte%20351%2C%20C1405%20CABA!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy"></iframe>
+
+            <div class="info-card">
+                <div class="hours-header">
+                    <h3><i class="far fa-clock"></i> Horarios de Atención</h3>
+                    <span id="store-status-badge" class="status-badge">Consultando horario...</span>
+                </div>
+
+                <div class="hours-grid">
+                    <div class="hour-row" data-days="1">
+                        <div class="hour-day">
+                            <span class="day-name">Lunes</span>
+                            <span class="day-sub">Atención en local y delivery</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 23:00 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="2">
+                        <div class="hour-day">
+                            <span class="day-name">Martes</span>
+                            <span class="day-sub">Atención en local y delivery</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 23:00 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="3">
+                        <div class="hour-day">
+                            <span class="day-name">Miércoles</span>
+                            <span class="day-sub">Atención en local y delivery</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 23:00 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="4">
+                        <div class="hour-day">
+                            <span class="day-name">Jueves</span>
+                            <span class="day-sub">Atención en local y delivery</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 23:00 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="5">
+                        <div class="hour-day">
+                            <span class="day-name">Viernes</span>
+                            <span class="day-sub">Horario extendido de previa</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 00:30 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="6">
+                        <div class="hour-day">
+                            <span class="day-name">Sábado</span>
+                            <span class="day-sub">Horario extendido de previa</span>
+                        </div>
+                        <span class="hour-pill">11:00 a 00:30 hs</span>
+                    </div>
+
+                    <div class="hour-row" data-days="0">
+                        <div class="hour-day">
+                            <span class="day-name">Domingo</span>
+                            <span class="day-sub">Cerrado por descanso</span>
+                        </div>
+                        <span class="hour-pill">Cerrado</span>
+                    </div>
+                </div>
+
+                <div class="holiday-alert">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Los horarios pueden variar en feriados o fechas especiales. Consultanos por WhatsApp antes de acercarte.</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SCRIPT PARA LEER AUTOMÁTICAMENTE CATALOGO_DATA DESDE productos.js -->
+    <footer class="footer">
+        <p>&copy; 2026 <strong>The Drink Spot</strong> - Av. Acoyte 351, Caballito, CABA. Todos los derechos reservados.</p>
+    </footer>
+
     <script src="productos.js"></script>
     <script>
-        const contenedor = document.getElementById('contenedor-rubros');
-        
-        if (typeof CATALOGO_DATA !== 'undefined') {
-            Object.keys(CATALOGO_DATA).forEach(categoria => {
-                const listaProductos = CATALOGO_DATA[categoria];
-                const card = document.createElement('div');
-                card.className = 'rubro-card';
-                
-                let itemsHtml = listaProductos.map(item => `<li>• ${item}</li>`).join('');
-                
-                card.innerHTML = `
-                    <div class="rubro-content">
-                        <div>
-                            <h3>${categoria}</h3>
-                            <span class="stock-badge">🟢 Stock en Local</span>
-                            <ul class="productos-lista">
-                                ${itemsHtml}
-                            </ul>
-                        </div>
-                        <a href="https://wa.me/5491139427635?text=${encodeURIComponent('Hola! Quiero consultar por productos de la categoría: ' + categoria)}" target="_blank" class="btn-card">Consultar ${categoria}</a>
+        const extensionesPosibles = ['.jpg', '.jpeg', '.png', '.webp'];
+
+        function cargarImagenLocal(imgEl) {
+            const base = imgEl.dataset.base;
+            if (!base) {
+                imgEl.style.display = 'none';
+                return;
+            }
+            const idx = Number(imgEl.dataset.extIdx || '0') + 1;
+            if (idx < extensionesPosibles.length) {
+                imgEl.dataset.extIdx = String(idx);
+                imgEl.src = base + extensionesPosibles[idx];
+            } else {
+                const item = imgEl.closest('.gallery-item');
+                if (item) item.style.display = 'none';
+            }
+        }
+
+        const fotosDelLocal = [
+            { base: 'img/local - frente', titulo: 'Frente del local' },
+            { base: 'img/Estanteria productos', titulo: 'Estantería de productos' },
+            { base: 'img/premium', titulo: 'Sector Premium' },
+            { base: 'img/mostrador-cervezas', titulo: 'Mostrador de cervezas' },
+            { base: 'img/isla mostrador', titulo: 'Isla mostrador' },
+            { base: 'img/heladera- cerveza artesanales', titulo: 'Heladera cervezas artesanales' },
+            { base: 'img/heladera cervezas', titulo: 'Heladera cervezas' },
+            { base: 'img/Heladera- varios', titulo: 'Heladera varios' },
+            { base: 'img/energizante-bebidas', titulo: 'Energizantes y bebidas' },
+            { base: 'img/regaleria-cristaleria', titulo: 'Regalería y cristalería' },
+            { base: 'img/Hielo', titulo: 'Hielo en bolsa' }
+        ];
+
+        const galleryGrid = document.getElementById('local-gallery-grid');
+        if (galleryGrid) {
+            fotosDelLocal.forEach((foto) => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.innerHTML = `
+                    <img src="${foto.base}${extensionesPosibles[0]}" alt="${foto.titulo}" data-base="${foto.base}" data-ext-idx="0" loading="lazy" onerror="cargarImagenLocal(this)">
+                    <div class="gallery-overlay">
+                        <span>${foto.titulo}</span>
                     </div>
                 `;
-                contenedor.appendChild(card);
+                galleryGrid.appendChild(div);
             });
-        } else {
-            contenedor.innerHTML = '<p style="color: #ff5555; text-align: center;">No se pudo cargar el archivo productos.js</p>';
         }
+
+        const categoriesGrid = document.getElementById('categories-grid');
+
+        const iconosRubro = {
+            'CERVEZAS ART': 'fa-beer-mug-empty',
+            'CERVEZAS INDUST': 'fa-beer',
+            'VINOS': 'fa-wine-glass',
+            'ESPUMATES/CHAMP': 'fa-champagne-glasses',
+            'GIN': 'fa-martini-glass-citrus',
+            'APERITIVO': 'fa-glass-whiskey',
+            'VODKA': 'fa-bottle-droplet',
+            'WHISKY': 'fa-whiskey-glass',
+            'RON': 'fa-wine-bottle',
+            'TEQUILA': 'fa-glass-water',
+            'LICORES': 'fa-flask',
+            'COCTELERIA': 'fa-blender',
+            'ENERGIZANTES': 'fa-bolt',
+            'GASEOSAS': 'fa-bottle-water',
+            'AGUA Y JUGOS': 'fa-droplet',
+            'HIELO': 'fa-snowflake',
+            'REGALERIA': 'fa-gift',
+            'SNACKS': 'fa-cookie-bite',
+            'ALFJ/CHOCOLATES': 'fa-candy-cane',
+            'TABAQUERIA': 'fa-fire-flame-simple',
+            'OTROS': 'fa-box-open'
+        };
+
+        if (typeof CATALOGO_DATA !== 'undefined') {
+            Object.entries(CATALOGO_DATA).forEach(([rubro, productos]) => {
+                const icono = iconosRubro[rubro] || 'fa-wine-bottle';
+                const card = document.createElement('a');
+                card.href = `rubro.html?cat=${encodeURIComponent(rubro)}`;
+                card.className = 'category-card clickable-rubro';
+                card.innerHTML = `
+                    <div>
+                        <div class="rubro-top">
+                            <i class="fas ${icono} card-icon"></i>
+                            <span class="item-count-badge">${productos.length} productos</span>
+                        </div>
+                        <h3>${rubro}</h3>
+                        <p class="card-desc">Explorar todos los productos de ${rubro.toLowerCase()} con fotos.</p>
+                    </div>
+                    <span class="btn-card">
+                        Explorar categoría <i class="fas fa-arrow-right"></i>
+                    </span>
+                `;
+                categoriesGrid.appendChild(card);
+            });
+        }
+
+        (function actualizarEstadoHorario() {
+            const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }));
+            const dia = ahora.getDay();
+            const minutos = ahora.getHours() * 60 + ahora.getMinutes();
+
+            let abierto = false;
+            if (dia === 6 && minutos < 30) {
+                abierto = true;
+            } else if (dia >= 1 && dia <= 4) {
+                abierto = minutos >= 11 * 60 && minutos < 23 * 60;
+            } else if (dia === 5 || dia === 6) {
+                abierto = minutos >= 11 * 60;
+            }
+
+            const badge = document.getElementById('store-status-badge');
+            if (badge) {
+                badge.textContent = abierto ? '● Abierto ahora' : '● Cerrado ahora';
+                badge.classList.add(abierto ? 'open' : 'closed');
+            }
+
+            document.querySelectorAll('.hour-row').forEach((row) => {
+                const dias = row.dataset.days.split(',').map(Number);
+                if (dias.includes(dia)) {
+                    row.classList.add('today');
+                }
+            });
+        })();
     </script>
 </body>
 </html>

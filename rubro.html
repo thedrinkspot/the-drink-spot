@@ -9,106 +9,247 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .rubro-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #f39c12;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            transition: opacity 0.2s;
+        }
+        .rubro-back-link:hover {
+            opacity: 0.8;
+        }
+        .rubro-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 1150px;
+            margin: 22px auto 0;
+        }
+        .rubro-tab-btn {
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .rubro-tab-btn:hover {
+            border-color: #f39c12;
+            color: #fff;
+        }
+        .rubro-tab-btn.active {
+            background: #f39c12;
+            border-color: #f39c12;
+            color: #111;
+        }
+        .product-card-photo {
+            width: 100%;
+            height: 235px;
+            background: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-card-photo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+        .single-product-card:hover .product-card-photo img {
+            transform: scale(1.04);
+        }
+        .product-card-no-img {
+            color: #6b7280;
+            font-size: 0.82rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .product-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .product-category-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f39c12;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Barra de Navegación Superior con Logo -->
     <header class="navbar">
-    <a href="#inicio" class="logo">THE DRINK <span>SPOT</span></a>
-    <nav class="nav-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Rubros</a>
-        <a href="#galeria">El Local</a>
-        <a href="#ubicacion">Ubicación y Horarios</a>
-        <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="btn-wsp-nav">
-            <i class="fab fa-whatsapp"></i> Pedidos
+        <a href="index.html" class="logo-container">
+            <span class="logo">THE DRINK <span>SPOT</span></span>
         </a>
-    </nav>
-</header>
+        <nav class="nav-links">
+            <a href="index.html#inicio">Inicio</a>
+            <a href="index.html#catalogo">Categorías</a>
+            <a href="index.html#sobre-nosotros">Sobre Nosotros</a>
+            <a href="index.html#ubicacion">Ubicación y Horarios</a>
+            <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="btn-wsp-nav">
+                <i class="fab fa-whatsapp"></i> Pedidos
+            </a>
+        </nav>
+    </header>
 
-    <!-- Cabecera Dinámica del Rubro -->
     <section class="rubro-hero">
         <div class="rubro-header-content">
-            <span class="badge" id="rubro-count">Cargando stock...</span>
+            <a href="index.html#catalogo" class="rubro-back-link">
+                <i class="fas fa-arrow-left"></i> Volver a categorías
+            </a>
             <h1 id="rubro-title">Catálogo</h1>
-            <p>Seleccioná el producto que buscás para consultarlo o pedirlo directo por WhatsApp.</p>
-            
-            <!-- Buscador instantáneo mejorado -->
+            <p id="rubro-subtitle">Seleccioná un producto para consultarlo por WhatsApp.</p>
+
             <div class="search-bar-container">
                 <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Buscar marca o producto en este rubro...">
+                <input type="text" id="search-input" placeholder="Buscar producto en esta categoría...">
             </div>
+
+            <div class="rubro-tabs" id="rubro-tabs"></div>
         </div>
     </section>
 
-    <!-- Grilla de Productos del Rubro -->
     <section class="products-list-section">
-        <div id="products-grid" class="items-grid">
-            <!-- Los productos se cargan automáticamente desde productos.js -->
-        </div>
+        <div id="products-grid" class="items-grid"></div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <p>&copy; 2026 <strong>The Drink Spot</strong> - Av. Acoyte 351, Caballito, CABA. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- Cargamos la base de datos y la lógica -->
     <script src="productos.js"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
-        const rubroSeleccionado = params.get('cat');
+        const rubrosDisponibles = typeof CATALOGO_DATA !== 'undefined' ? Object.keys(CATALOGO_DATA) : [];
+        const rubroSeleccionado = params.get('cat') || rubrosDisponibles[0] || '';
 
         const titleEl = document.getElementById('rubro-title');
-        const countEl = document.getElementById('rubro-count');
+        const subtitleEl = document.getElementById('rubro-subtitle');
         const gridEl = document.getElementById('products-grid');
         const searchInput = document.getElementById('search-input');
+        const tabsEl = document.getElementById('rubro-tabs');
 
         let productosDelRubro = [];
 
-        if (rubroSeleccionado && CATALOGO_DATA[rubroSeleccionado]) {
-            productosDelRubro = CATALOGO_DATA[rubroSeleccionado];
-            document.title = `${rubroSeleccionado} - The Drink Spot`;
-            titleEl.textContent = rubroSeleccionado;
-            renderizarProductos(productosDelRubro);
-        } else {
-            titleEl.textContent = "Rubro no encontrado";
-            countEl.textContent = "0 productos";
-            gridEl.innerHTML = `<p style="color:#aaa; text-align:center; grid-column: 1/-1;">Por favor volvé a la página principal y seleccioná una categoría válida.</p>`;
+        function formatearNombreProducto(nombre) {
+            return String(nombre || '')
+                .replace(/\s+/g, ' ')
+                .replace(/\.+$/, '')
+                .trim();
+        }
+
+        function slugifyProducto(nombre) {
+            return String(nombre || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function manejarErrorImagen(imgEl, slug) {
+            const paso = Number(imgEl.dataset.fallbackStep || '0');
+            if (paso === 0) {
+                imgEl.dataset.fallbackStep = '1';
+                imgEl.src = `img/productos/${slug}.png`;
+            } else if (paso === 1) {
+                imgEl.dataset.fallbackStep = '2';
+                imgEl.src = `img/productos/${slug}.webp`;
+            } else if (paso === 2) {
+                imgEl.dataset.fallbackStep = '3';
+                imgEl.src = `img/productos/${slug}.jpeg`;
+            } else {
+                imgEl.parentElement.innerHTML = `
+                    <div class="product-card-no-img">
+                        <i class="fas fa-wine-bottle" style="font-size:1.5rem;"></i>
+                        <span>Sin imagen</span>
+                    </div>
+                `;
+            }
+        }
+
+        function renderPestanasRubros() {
+            tabsEl.innerHTML = '';
+            rubrosDisponibles.forEach((rubro) => {
+                const a = document.createElement('a');
+                a.href = `rubro.html?cat=${encodeURIComponent(rubro)}`;
+                a.className = 'rubro-tab-btn' + (rubro === rubroSeleccionado ? ' active' : '');
+                a.textContent = rubro;
+                tabsEl.appendChild(a);
+            });
         }
 
         function renderizarProductos(lista) {
-            countEl.textContent = `${lista.length} productos disponibles en stock`;
-            gridEl.innerHTML = "";
+            gridEl.innerHTML = '';
 
-            if (lista.length === 0) {
+            if (!lista.length) {
                 gridEl.innerHTML = `<p style="color:#aaa; text-align:center; grid-column: 1/-1; padding: 40px;">No se encontraron productos que coincidan con tu búsqueda.</p>`;
                 return;
             }
 
-            lista.forEach(producto => {
-                const mensajeWsp = encodeURIComponent(`Hola The Drink Spot! Quisiera consultar precio y pedir: *${producto}* (${rubroSeleccionado})`);
+            lista.forEach((productoOriginal) => {
+                const producto = formatearNombreProducto(productoOriginal);
+                const slug = slugifyProducto(productoOriginal);
+                const rutaImg = `img/productos/${slug}.jpg`;
+                const mensajeWsp = encodeURIComponent(`Hola The Drink Spot! Quisiera consultar por: *${producto}* (${rubroSeleccionado})`);
                 const linkWsp = `https://wa.me/5491139427635?text=${mensajeWsp}`;
 
-                const card = document.createElement('div');
+                const card = document.createElement('article');
                 card.className = 'single-product-card';
                 card.innerHTML = `
-                    <div class="product-info">
-                        <span class="stock-pill"><i class="fas fa-check-circle"></i> Stock Disponible</span>
+                    <div class="product-card-photo">
+                        <img src="${rutaImg}" alt="${producto}" loading="lazy" onerror="manejarErrorImagen(this, '${slug}')">
+                    </div>
+                    <div class="product-card-body">
+                        <span class="product-category-label">${rubroSeleccionado}</span>
                         <h4>${producto}</h4>
                     </div>
                     <a href="${linkWsp}" target="_blank" class="btn-pedir-item">
-                        <i class="fab fa-whatsapp"></i> Pedir este producto
+                        <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
                     </a>
                 `;
                 gridEl.appendChild(card);
             });
         }
 
-        // Filtro de búsqueda en tiempo real
+        renderPestanasRubros();
+
+        if (rubroSeleccionado && typeof CATALOGO_DATA !== 'undefined' && CATALOGO_DATA[rubroSeleccionado]) {
+            productosDelRubro = CATALOGO_DATA[rubroSeleccionado];
+            document.title = `${rubroSeleccionado} - The Drink Spot`;
+            titleEl.textContent = rubroSeleccionado;
+            subtitleEl.textContent = `${productosDelRubro.length} productos en esta categoría.`;
+            renderizarProductos(productosDelRubro);
+        } else {
+            titleEl.textContent = 'Categoría no encontrada';
+            subtitleEl.textContent = 'Seleccioná una categoría desde las pestañas o volvé al inicio.';
+            gridEl.innerHTML = `<p style="color:#aaa; text-align:center; grid-column: 1/-1; padding: 40px;">Por favor elegí una categoría válida.</p>`;
+        }
+
         searchInput.addEventListener('input', (e) => {
             const texto = e.target.value.toLowerCase().trim();
-            const filtrados = productosDelRubro.filter(p => p.toLowerCase().includes(texto));
+            const filtrados = productosDelRubro.filter((p) => formatearNombreProducto(p).toLowerCase().includes(texto));
             renderizarProductos(filtrados);
         });
     </script>

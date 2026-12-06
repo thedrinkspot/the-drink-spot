@@ -96,11 +96,12 @@ h1, h2, h3, h4, .logo {
 /* Hero Principal: Fondo de la tienda con filtro suave */
 .hero {
     height: 85vh;
+    min-height: 500px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(rgba(13, 13, 13, 0.3), rgba(13, 13, 13, 0.45)), url('img/local - frente.jpeg');
+    background: linear-gradient(rgba(13, 13, 13, 0.35), rgba(13, 13, 13, 0.5)), url('img/local - frente.jpeg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -278,7 +279,7 @@ h1, h2, h3, h4, .logo {
 
 /* ==========================================================
    ESTILOS ESPECÍFICOS PARA LA PÁGINA DE RUBRO (rubro.html)
-   ================ ========================================== */
+   ========================================================== */
 
 .rubro-hero {
     padding: 130px 6% 50px;
@@ -355,8 +356,42 @@ h1, h2, h3, h4, .logo {
 }
 
 .single-product-card:hover {
-    border-color: rgba(243, 156, 18, 0.4);
+    border-color: rgba(243, 156, 18, 0.45);
     transform: translateY(-3px);
+}
+
+.product-img-box {
+    width: 100%;
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f5;
+    border-radius: 8px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.product-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.single-product-card:hover .product-img-box img {
+    transform: scale(1.04);
+}
+
+.product-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 1.5rem;
+    opacity: 0.45;
 }
 
 .stock-pill {
@@ -369,9 +404,10 @@ h1, h2, h3, h4, .logo {
 
 .single-product-card h4 {
     color: #fff;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.45;
+    letter-spacing: 0.2px;
 }
 
 .btn-pedir-item {
@@ -498,22 +534,104 @@ h1, h2, h3, h4, .logo {
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hours-list {
-    list-style: none;
-}
-
-.hours-list li {
+.hours-header {
     display: flex;
     justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    color: #ccc;
-    font-size: 0.95rem;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
-.hours-list li span:last-child {
+.hours-header h3 {
+    margin-bottom: 0;
+}
+
+.status-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+}
+
+.status-badge.open {
+    background: rgba(37, 211, 102, 0.14);
+    color: #25d366;
+    border: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+.status-badge.closed {
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.hours-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hour-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hour-row.today {
+    border-color: rgba(243, 156, 18, 0.55);
+    background: linear-gradient(90deg, rgba(243, 156, 18, 0.12) 0%, #1e1e1e 100%);
+}
+
+.hour-day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.day-name {
+    color: #ffffff;
     font-weight: 600;
+    font-size: 0.96rem;
+}
+
+.hour-row.today .day-name::after {
+    content: "HOY";
+    margin-left: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    background: #f39c12;
+    color: #111;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.day-sub {
+    color: #888;
+    font-size: 0.78rem;
+}
+
+.hour-pill {
+    background-color: rgba(255, 255, 255, 0.06);
     color: #fff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 7px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.hour-row.today .hour-pill {
+    background-color: rgba(243, 156, 18, 0.18);
+    color: #f39c12;
 }
 
 .holiday-alert {
@@ -545,4 +663,61 @@ h1, h2, h3, h4, .logo {
 
 .footer strong {
     color: #999;
+}
+
+/* Responsive para Celulares y Tablets */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a:not(.btn-wsp-nav) {
+        display: none;
+    }
+
+    .btn-wsp-nav {
+        padding: 7px 12px;
+        font-size: 0.82rem;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 75vh;
+        padding: 90px 18px 60px;
+        background-attachment: scroll;
+    }
+
+    .hero h1 {
+        font-size: 2.05rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    .rubro-hero {
+        padding: 105px 4% 38px;
+    }
+
+    .rubro-header-content h1 {
+        font-size: 2rem;
+    }
+
+    .info-container {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        padding: 24px 20px;
+    }
 }
