@@ -19,6 +19,7 @@
         <nav class="nav-links">
             <a href="#inicio">Inicio</a>
             <a href="#catalogo">Categorías</a>
+            <a href="#destacados-video">Combos</a>
             <a href="#sobre-nosotros">Sobre Nosotros</a>
             <a href="#ubicacion">Ubicación y Horarios</a>
             <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="btn-wsp-nav">
@@ -30,8 +31,8 @@
     <section id="inicio" class="hero">
         <div class="hero-content">
             <span class="badge">Av. Acoyte 351 · Caballito, CABA</span>
-            <h1>El spot que necesitas para <span>empezar tu noche</span></h1>
-            <p>Explorá nuestras categorías de cervezas artesanales e industriales, vinos, gin, whiskies, espumantes y mucho más.</p>
+            <h1>El spot que necesitás para <span>empezar tu noche</span></h1>
+            <p>Cervezas artesanales e industriales, vinos, gin, whiskies, espumantes y previa fría en el acto.</p>
             <div class="hero-buttons">
                 <a href="#catalogo" class="btn-primary">Ver Categorías</a>
                 <a href="https://wa.me/5491139427635?text=Hola%20The%20Drink%20Spot!%20Quisiera%20consultar%20por%20un%20pedido." target="_blank" class="btn-whatsapp-hero">
@@ -44,28 +45,69 @@
     <section id="catalogo" class="products-section">
         <div class="section-header">
             <h2>Categorías</h2>
-            <p>Seleccioná una categoría para ver todos los productos disponibles con su foto.</p>
+            <p>Elegí un rubro para ver todo el catálogo con fotos y stock de mostrador.</p>
         </div>
         <div id="categories-grid" class="categories-grid"></div>
     </section>
 
-    <section id="sobre-nosotros" class="gallery-section">
+    <section id="destacados-video" class="reel-section">
         <div class="section-header">
-            <h2>Sobre Nosotros</h2>
-            <p>Recorré nuestro espacio y sectores en Av. Acoyte 351, Caballito.</p>
+            <h2>Combos &amp; Previa</h2>
+            <p>Mirá el recorrido rápido por el local y consultá promos activas.</p>
         </div>
-        <div id="local-gallery-grid" class="gallery-grid"></div>
+
+        <div class="reel-layout">
+            <div class="reel-frame">
+                <video
+                    src="videos/promo-fiestas.mp4"
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="img/local - frente.jpeg">
+                </video>
+            </div>
+
+            <div class="reel-copy">
+                <span class="badge">Edición Especial · Caballito</span>
+                <h3>Armá tu mesa y tu previa sin vueltas</h3>
+                <p>Vinos, Fernet con Coca, espumantes y combos para después de las 12 con retiro en Av. Acoyte 351.</p>
+                <a href="https://wa.me/5491139427635?text=Hola!%20Vi%20el%20video%20de%20combos%20en%20la%20web%20y%20quiero%20consultar." target="_blank" class="btn-primary">
+                    Consultar promos por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-nosotros" class="about-hero-section">
+        <div class="section-header about-section-header">
+            <h2>Sobre Nosotros</h2>
+            <p>Recorré el local, las heladeras y el sector premium en Av. Acoyte 351.</p>
+        </div>
+
+        <div class="about-hero-slider" id="about-hero-slider">
+            <div class="about-hero-track" id="local-carousel-track"></div>
+
+            <button type="button" class="about-hero-arrow prev" id="carousel-prev" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" class="about-hero-arrow next" id="carousel-next" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="about-hero-dots" id="carousel-dots"></div>
+        </div>
     </section>
 
     <section id="ubicacion" class="location-section">
         <div class="section-header">
             <h2>Ubicación y Horarios</h2>
-            <p>Pasá por el local o escribinos para coordinar tu pedido.</p>
+            <p>Pasá por el local o coordiná envío por WhatsApp.</p>
         </div>
         <div class="info-container">
             <div class="info-card">
                 <h3><i class="fas fa-map-marker-alt"></i> Dónde Estamos</h3>
-                <p class="address-text">Av. Acoyte 351, Caballito, Ciudad Autónoma de Buenos Aires</p>
+                <p class="address-text">Av. Acoyte 351, Caballito, CABA</p>
                 <p class="wsp-info"><i class="fab fa-whatsapp"></i> +54 9 11 3942-7635</p>
                 <div class="map-frame">
                     <iframe
@@ -90,55 +132,49 @@
                     <div class="hour-row" data-days="1">
                         <div class="hour-day">
                             <span class="day-name">Lunes</span>
-                            <span class="day-sub">Atención en local y delivery</span>
+                            <span class="day-sub">Local y delivery</span>
                         </div>
                         <span class="hour-pill">11:00 a 23:00 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="2">
                         <div class="hour-day">
                             <span class="day-name">Martes</span>
-                            <span class="day-sub">Atención en local y delivery</span>
+                            <span class="day-sub">Local y delivery</span>
                         </div>
                         <span class="hour-pill">11:00 a 23:00 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="3">
                         <div class="hour-day">
                             <span class="day-name">Miércoles</span>
-                            <span class="day-sub">Atención en local y delivery</span>
+                            <span class="day-sub">Local y delivery</span>
                         </div>
                         <span class="hour-pill">11:00 a 23:00 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="4">
                         <div class="hour-day">
                             <span class="day-name">Jueves</span>
-                            <span class="day-sub">Atención en local y delivery</span>
+                            <span class="day-sub">Local y delivery</span>
                         </div>
                         <span class="hour-pill">11:00 a 23:00 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="5">
                         <div class="hour-day">
                             <span class="day-name">Viernes</span>
-                            <span class="day-sub">Horario extendido de previa</span>
+                            <span class="day-sub">Horario extendido</span>
                         </div>
                         <span class="hour-pill">11:00 a 00:30 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="6">
                         <div class="hour-day">
                             <span class="day-name">Sábado</span>
-                            <span class="day-sub">Horario extendido de previa</span>
+                            <span class="day-sub">Horario extendido</span>
                         </div>
                         <span class="hour-pill">11:00 a 00:30 hs</span>
                     </div>
-
                     <div class="hour-row" data-days="0">
                         <div class="hour-day">
                             <span class="day-name">Domingo</span>
-                            <span class="day-sub">Cerrado por descanso</span>
+                            <span class="day-sub">Cerrado</span>
                         </div>
                         <span class="hour-pill">Cerrado</span>
                     </div>
@@ -146,14 +182,14 @@
 
                 <div class="holiday-alert">
                     <i class="fas fa-info-circle"></i>
-                    <span>Los horarios pueden variar en feriados o fechas especiales. Consultanos por WhatsApp antes de acercarte.</span>
+                    <span>Feriados o fechas especiales pueden modificar el cierre. Consultá por WhatsApp.</span>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <p>&copy; 2026 <strong>The Drink Spot</strong> - Av. Acoyte 351, Caballito, CABA. Todos los derechos reservados.</p>
+        <p>&copy; 2026 <strong>The Drink Spot</strong> · Av. Acoyte 351, Caballito, CABA.</p>
     </footer>
 
     <script src="productos.js"></script>
@@ -171,38 +207,87 @@
                 imgEl.dataset.extIdx = String(idx);
                 imgEl.src = base + extensionesPosibles[idx];
             } else {
-                const item = imgEl.closest('.gallery-item');
-                if (item) item.style.display = 'none';
+                const slide = imgEl.closest('.about-hero-slide');
+                if (slide) slide.remove();
             }
         }
 
         const fotosDelLocal = [
-            { base: 'img/local - frente', titulo: 'Frente del local' },
-            { base: 'img/Estanteria productos', titulo: 'Estantería de productos' },
-            { base: 'img/premium', titulo: 'Sector Premium' },
-            { base: 'img/mostrador-cervezas', titulo: 'Mostrador de cervezas' },
-            { base: 'img/isla mostrador', titulo: 'Isla mostrador' },
-            { base: 'img/heladera- cerveza artesanales', titulo: 'Heladera cervezas artesanales' },
-            { base: 'img/heladera cervezas', titulo: 'Heladera cervezas' },
-            { base: 'img/Heladera- varios', titulo: 'Heladera varios' },
-            { base: 'img/energizante-bebidas', titulo: 'Energizantes y bebidas' },
-            { base: 'img/regaleria-cristaleria', titulo: 'Regalería y cristalería' },
-            { base: 'img/Hielo', titulo: 'Hielo en bolsa' }
+            { base: 'img/local - frente', titulo: 'Frente del local', subtitulo: 'Av. Acoyte 351, Caballito.' },
+            { base: 'img/Estanteria productos', titulo: 'Estantería de productos', subtitulo: 'Vinos, cervezas y etiquetas seleccionadas.' },
+            { base: 'img/premium', titulo: 'Sector Premium', subtitulo: 'Destilados y ediciones especiales.' },
+            { base: 'img/mostrador-cervezas', titulo: 'Mostrador de cervezas', subtitulo: 'Artesanales e industriales listas.' },
+            { base: 'img/isla mostrador', titulo: 'Isla mostrador', subtitulo: 'Atención rápida en el local.' },
+            { base: 'img/heladera- cerveza artesanales', titulo: 'Heladera cervezas artesanales', subtitulo: 'Siempre frías para tu previa.' },
+            { base: 'img/heladera cervezas', titulo: 'Heladera cervezas', subtitulo: 'Clásicas bien heladas.' },
+            { base: 'img/Heladera- varios', titulo: 'Heladera varios', subtitulo: 'Variedad lista para llevar.' },
+            { base: 'img/energizante-bebidas', titulo: 'Energizantes y bebidas', subtitulo: 'Todo para acompañar tus tragos.' },
+            { base: 'img/regaleria-cristaleria', titulo: 'Regalería y cristalería', subtitulo: 'Copas, estuches y regalos.' },
+            { base: 'img/Hielo', titulo: 'Hielo en bolsa', subtitulo: 'Stock permanente.' }
         ];
 
-        const galleryGrid = document.getElementById('local-gallery-grid');
-        if (galleryGrid) {
-            fotosDelLocal.forEach((foto) => {
-                const div = document.createElement('div');
-                div.className = 'gallery-item';
-                div.innerHTML = `
+        const track = document.getElementById('local-carousel-track');
+        const dotsContainer = document.getElementById('carousel-dots');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+
+        if (track && dotsContainer) {
+            fotosDelLocal.forEach((foto, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'about-hero-slide';
+                slide.innerHTML = `
                     <img src="${foto.base}${extensionesPosibles[0]}" alt="${foto.titulo}" data-base="${foto.base}" data-ext-idx="0" loading="lazy" onerror="cargarImagenLocal(this)">
-                    <div class="gallery-overlay">
-                        <span>${foto.titulo}</span>
+                    <div class="about-hero-caption">
+                        <span class="about-hero-tag">${foto.titulo}</span>
+                        <p>${foto.subtitulo}</p>
                     </div>
                 `;
-                galleryGrid.appendChild(div);
+                track.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'about-hero-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `Ir a ${foto.titulo}`);
+                dot.addEventListener('click', () => { goToSlide(i); resetAutoPlay(); });
+                dotsContainer.appendChild(dot);
             });
+
+            let currentIndex = 0;
+            let autoPlay;
+
+            function getSlides() {
+                return track.querySelectorAll('.about-hero-slide');
+            }
+
+            function goToSlide(index) {
+                const total = getSlides().length;
+                if (!total) return;
+                currentIndex = (index + total) % total;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dotsContainer.querySelectorAll('.about-hero-dot').forEach((d, idx) => {
+                    d.classList.toggle('active', idx === currentIndex);
+                });
+            }
+
+            function resetAutoPlay() {
+                clearInterval(autoPlay);
+                autoPlay = setInterval(() => goToSlide(currentIndex + 1), 4500);
+            }
+
+            prevBtn.addEventListener('click', () => { goToSlide(currentIndex - 1); resetAutoPlay(); });
+            nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); resetAutoPlay(); });
+
+            let startX = 0;
+            track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', (e) => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 45) {
+                    goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+                    resetAutoPlay();
+                }
+            }, { passive: true });
+
+            resetAutoPlay();
         }
 
         const categoriesGrid = document.getElementById('categories-grid');
